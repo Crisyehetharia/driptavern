@@ -156,8 +156,8 @@ Notes for maintainers:
 - [x ] Demo video: https://raw.githubusercontent.com/Crisyehetharia/driptavern/main/demo-video/driptavern-demo.mp4
 - [ ] DoraHacks submission (deadline: 18 Dec 2026, 01:00 UTC)
 
-##Dsclaimer
+##slaimer
 
 Testnet only. GNOT on Onyx has no real-world value, and nothing here is
 financial advice. The pool is funded from the public faucet; claims are
-limited to 0.1 GNOT per address per UTC day so the pool lasts.
+li mited to 0.1 GNOT per address per UTC day so the pool lasts.
