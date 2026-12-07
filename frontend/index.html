@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drip Tavern — Daily GNOT faucet on Gno Onyx testnet</title>
+<meta name="description" content="Drip Tavern: claim 0.1 GNOT per day on the Gno.land Onyx testnet, grow your streak, climb the leaderboard.">
+<style>
+  :root {
+    --bg: #1a120b;
+    --card: #241a10;
+    --card2: #2e2113;
+    --line: #4a3520;
+    --text: #f3e9d2;
+    --muted: #c9b18a;
+    --amber: #e8a33d;
+    --amber-dim: #b97f2a;
+    --green: #7dc383;
+    --red: #e0705f;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 24px 16px 64px; }
+  header { text-align: center; margin-bottom: 24px; }
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 2.4rem;
+    margin: 0;
+    color: var(--amber);
+    letter-spacing: 0.5px;
+  }
+  .tagline { color: var(--muted); margin: 6px 0 0; }
+  .badge {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 2px 10px;
+    border: 1px solid var(--amber-dim);
+    border-radius: 999px;
+    color: var(--amber);
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+  }
+  .card h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.2rem;
+    margin: 0 0 12px;
+    color: var(--amber);
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  @media (min-width: 640px) { .stats { grid-template-columns: repeat(4, 1fr); } }
+  .stat {
+    background: var(--card2);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+  }
+  .stat .label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .stat .value { font-size: 1.25rem; font-weight: 700; margin-top: 4px; word-break: break-word; }
+  button {
+    background: var(--amber);
+    color: #241a10;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  button:hover:not(:disabled) { background: #f2b45c; }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  button.secondary {
+    background: transparent;
+    color: var(--amber);
+    border: 1px solid var(--amber-dim);
+    font-weight: 600;
+  }
+  input[type="number"] {
+    background: var(--card2);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 1rem;
+    width: 160px;
+  }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .muted { color: var(--muted); font-size: 0.9rem; }
+  .status {
+    display: none;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    background: var(--card2);
+    border: 1px solid var(--line);
+  }
+  .status.error { border-color: var(--red); color: #f6c0b8; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; }
+  tr.me td { color: var(--amber); font-weight: 700; }
+  a { color: var(--amber); }
+  .kv { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; }
+  .kv dt { color: var(--muted); }
+  .kv dd { margin: 0; font-weight: 600; word-break: break-all; }
+  #txBox { display: none; word-break: break-all; }
+  footer { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Drip Tavern</h1>
+    <p class="tagline">Claim 0.1 GNOT a day. Come back tomorrow to grow your streak.</p>
+    <span class="badge">Gno.land Onyx testnet — no real value</span>
+  </header>
+
+  <div id="status" class="status" role="status"></div>
+
+  <section class="card">
+    <div class="row" style="justify-content: space-between;">
+      <h2 style="margin: 0;">Pool</h2>
+      <button id="refreshBtn" class="secondary" type="button">Refresh</button>
+    </div>
+    <div class="stats" style="margin-top: 12px;">
+      <div class="stat"><div class="label">Pool balance</div><div class="value" id="poolBalance">…</div></div>
+      <div class="stat"><div class="label">Total funded</div><div class="value" id="poolFunded">…</div></div>
+      <div class="stat"><div class="label">Total claims</div><div class="value" id="totalClaims">…</div></div>
+      <div class="stat"><div class="label">Claims left</div><div class="value" id="claimsLeft">…</div></div>
+    </div>
+    <p class="muted" id="lastUpdated" style="margin: 12px 0 0;"></p>
+  </section>
+
+  <section class="card">
+    <h2>Your claim</h2>
+    <div id="connectBox">
+      <p class="muted">Connect your Adena wallet (Onyx testnet) to see your streak and claim.</p>
+      <button id="connectBtn" type="button">Connect Adena</button>
+      <p class="muted">No Adena yet? Install it from <a href="https://adena.app/" target="_blank" rel="noopener">adena.app</a>, then get free testnet GNOT from the <a id="faucetLink" href="https://faucet.gno.land" target="_blank" rel="noopener">Onyx faucet</a>.</p>
+    </div>
+    <div id="accountBox" style="display: none;">
+      <dl class="kv">
+        <dt>Address</dt><dd id="userAddress">…</dd>
+        <dt>Streak</dt><dd><span id="userStreak">…</span> day(s)</dd>
+        <dt>Total claims</dt><dd id="userTotal">…</dd>
+      </dl>
+      <div class="row" style="margin-top: 14px;">
+        <button id="claimBtn" type="button" disabled>Claim 0.1 GNOT</button>
+      </div>
+      <p class="muted" id="claimNote"></p>
+    </div>
+    <div id="txBox" class="muted" style="margin-top: 12px;">
+      <span id="txLabel">Transaction:</span>
+      <a id="txLink" href="#" target="_blank" rel="noopener"></a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Top streaks</h2>
+    <p class="muted" id="leaderboardEmpty" style="display: none;">No claims yet — be the first!</p>
+    <table>
+      <thead><tr><th>#</th><th>Address</th><th>Streak</th><th>Total</th></tr></thead>
+      <tbody id="leaderboardBody"></tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>Fund the pool</h2>
+    <p class="muted">The pool is funded by the community. Anyone can top it up — every GNOT you send goes straight to future claims.</p>
+    <div class="row">
+      <input id="fundAmount" type="number" min="0.000001" step="0.1" placeholder="Amount in GNOT" aria-label="Amount in GNOT">
+      <button id="fundBtn" type="button">Fund pool</button>
+    </div>
+    <p class="muted">Pool funding so far: the deployer seeded 298.4297 GNOT from the official Onyx faucet (300 GNOT claimed, the rest went to deploy + fund fees).</p>
+  </section>
+
+  <section class="card">
+    <h2>How it works</h2>
+    <ul>
+      <li>One claim of <strong>0.1 GNOT</strong> per address per <strong>UTC day</strong>.</li>
+      <li>Claim on consecutive days to grow your <strong>streak</strong>; miss a day and the next claim resets it to 1.</li>
+      <li>The leaderboard ranks the <strong>top 10 streaks</strong> (ties broken by total claims, then address).</li>
+      <li>Claims are on-chain realm calls — no backend, no account, no fees beyond the tiny testnet gas fee.</li>
+    </ul>
+    <p class="muted">Realm (live, view source and call it directly): <a id="realmLink" href="#" target="_blank" rel="noopener">gnoweb — driptavern</a></p>
+  </section>
+
+  <footer>
+    Drip Tavern — a Gnome Tavern Hackathon entry. Onyx testnet only; GNOT here has no real-world value.
+  </footer>
+</div>
+
+<script src="gno.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
