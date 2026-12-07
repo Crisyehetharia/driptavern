@@ -8,7 +8,7 @@ Drip Tavern is an entry for the [Gnome Tavern Hackathon](https://dorahacks.io/ha
 No backend, no accounts, no real value — Onyx testnet only.
 
 - **Live realm:** https://gnoweb.onyx.testnets.gno.land/r/g1etkca9cx9dzzv2088e5r4auj3fw0pjlprl2lle/driptavern
-- **Frontend:** `frontend/` (static, GitHub Pages-ready — live URL added once this repo is public)
+- **Frontend:** https://crisyehetharia.github.io/driptavern/ (static, GitHub Pages)
 - **Faucet (get testnet GNOT):** https://faucet.gno.land (pick Onyx)
 
 ## How it works
@@ -89,8 +89,6 @@ gnome-tavern/
 ├── README.md              # this file
 ├── GROUNDWORK.md          # hackathon rules, prize verification, ideas, schedule
 ├── SPIKE.md               # Fase 1 spike report: coin flow, frontend↔realm, faucet
-├── gno-v1.8.1.tar.gz      # Gno v1.8.1 source (for GNOROOT)
-├── gnoroot/               # Gno v1.8.1 source tree (GNOROOT)
 ├── realm/
 │   ├── counter/           # official example realm (toolchain check, not the entry)
 │   ├── spike/             # coin-flow spike (Fund/PayOut + bypass filetest)
@@ -100,10 +98,6 @@ gnome-tavern/
 │   ├── gno.js             # RPC client (qrender/qeval) + Adena MsgCall builders
 │   ├── app.js             # UI + Adena wallet wiring
 │   └── README.md          # frontend notes + verified protocol findings
-└── tools/
-    ├── qeval.py           # query the live realm (qeval_json / qrender)
-    ├── gno-rpc-shim.py    # local plain-HTTP shim so gnokey can reach the HTTPS RPC
-    └── test-gno.cjs       # live test for frontend/gno.js (node)
 ```
 
 ## Development
@@ -158,7 +152,7 @@ Notes for maintainers:
 - [x] End-to-end Claim proven on-chain
 - [x] Frontend (static, Pages-ready)
 - [x] README
-- [ ] Public repo (to be published by the author)
+- [ ] Public repo: https://github.com/Crisyehetharia/driptavern
 - [ ] Demo video
 - [ ] DoraHacks submission (deadline: 18 Dec 2026, 01:00 UTC)
 
