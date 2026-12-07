@@ -152,8 +152,8 @@ Notes for maintainers:
 - [x] End-to-end Claim proven on-chain
 - [x] Frontend (static, Pages-ready)
 - [x] README
-- [ ] Public repo: https://github.com/Crisyehetharia/driptavern
-- [ ] Demo video
+- [ x] Public repo: https://github.com/Crisyehetharia/driptavern
+- [x ] Demo video: https://raw.githubusercontent.com/Crisyehetharia/driptavern/main/demo-video/driptavern-demo.mp4
 - [ ] DoraHacks submission (deadline: 18 Dec 2026, 01:00 UTC)
 
 ## Disclaimer
